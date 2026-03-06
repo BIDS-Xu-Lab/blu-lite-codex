@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --yale-blue: #00356b;
+  --yale-blue-2: #0f4a87;
+  --app-bg: #f4f7fb;
+  --panel-bg: #ffffff;
+  --border-color: #d6deea;
+  --text-main: #152232;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  color: var(--text-main);
+  background: radial-gradient(circle at 12% 18%, #eaf1ff, #f4f7fb 40%, #eef3fb 100%);
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.blu-btn {
+  @apply inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition;
+  background: var(--yale-blue);
+  color: #fff;
+}
+
+.blu-btn:disabled {
+  @apply cursor-not-allowed opacity-50;
+}
+
+.blu-panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--border-color);
+  @apply rounded-lg shadow-sm;
+}
+
+.annotation-mark {
+  background: #bee3f8;
+  border-radius: 2px;
+}
+
+.annotation-mark.active {
+  animation: blink 0.6s linear infinite alternate;
+}
+
+.candidate-mark {
+  border-bottom: 2px dotted #dc2626;
+  background: #fef3c7;
+  cursor: pointer;
+}
+
+@keyframes blink {
+  from { background: #93c5fd; }
+  to { background: #fde68a; }
+}
